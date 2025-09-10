@@ -1,0 +1,27 @@
+.alert {
+  transform: translate(-15px, 15px);
+  position: fixed;
+  top: 0;
+  overflow: hidden;
+  animation: show 0.5s forwards;
+  right: 0;
+  text-align: start;
+  width: 300px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  z-index: 1040;
+}
+.alert {
+  border: 0;
+  border-radius: 0.5rem;
+}
+.alert-danger {
+  color: #951d32;
+  background-color: #fed6dd;
+  border-color: #fdc1cc;
+}
+.alert {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+}

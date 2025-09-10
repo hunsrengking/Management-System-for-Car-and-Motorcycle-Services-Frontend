@@ -2,20 +2,35 @@ import React, { useState } from "react";
 import logo from "../../assets/images/logo/logo.png";
 import "./Login.css";
 import { useTranslation } from "react-i18next";
+import { login } from "../../services/authService";
 
 const Login = () => {
   const { t, i18n } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
+    setError("");
 
-    // Simulate login process
-    setTimeout(() => {
+    try {
+      const data = await login(username, password);
+      console.log("Login success:", data);
+
+      // Example: store token in localStorage
+      localStorage.setItem("token", data.token);
+
+      alert("Login success!");
+      // Redirect to dashboard if needed
+      // window.location.href = "/dashboard";
+    } catch (err) {
+      setError(err.message || "Login failed");
+    } finally {
       setIsLoading(false);
-      alert("Login functionality would be implemented here");
-    }, 1500);
+    }
   };
 
   const changeLanguage = (lang) => {
@@ -36,6 +51,7 @@ const Login = () => {
               <option value="en">English</option>
               <option value="kh">Khmer</option>
             </select>
+            {error && <p className="alert alert-danger">{error}</p>}
           </div>
           <center>
             <img
@@ -55,6 +71,8 @@ const Login = () => {
                 type="text"
                 className="form-control"
                 id="username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 placeholder={t("username")}
                 required
               />
@@ -65,10 +83,13 @@ const Login = () => {
                 type="password"
                 className="form-control"
                 id="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 placeholder={t("password")}
                 required
               />
             </div>
+
             <center>
               <button
                 type="submit"
